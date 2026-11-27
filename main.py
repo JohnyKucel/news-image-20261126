@@ -135,9 +135,12 @@ def main():
     tile_at("t_headline.png", margin, 96, canvas)
     tile_at("illo_before.png", margin, 210, canvas)
     tile_at("illo_after.png", margin + 492, 210, canvas)
+    tile_at("t_stamp.png", margin + 444, 224, canvas)
     tile_at("t_stats.png", margin, 376, canvas)
     for i in range(4):
         tile_at("t_col%d.png" % i, margin + i * 247, 430, canvas)
+    for i in (1, 2, 3):
+        tile_at("t_rule_v.png", margin + i * 247 - 10, 430, canvas)
     tile_at("t_map.png", margin, 856, canvas)
     tile_at("t_datecheck.png", margin + 516, 856, canvas)
     tile_at("t_timeline.png", margin, 926, canvas)

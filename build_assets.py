@@ -195,7 +195,7 @@ def build_masthead():
     f_ear = font(SANS_B, 11)
     d.text((0, 30), "ONE DAY  ·  ONE WORLD", font=f_ear, fill=INK)
     d.text((0, 46), "EST. 2026 — ALL THE NEWS", font=font(SANS, 10), fill=FAINT)
-    f_title = font(SERIF, 62)
+    f_title = font(SERIF, 66)
     tw = d.textlength("THE WORLD", font=f_title)
     d.text(((972 - tw) / 2, 2), "THE WORLD", font=f_title, fill=INK)
     d.text((972 - 210, 30), "THURSDAY 26 NOVEMBER 2026", font=f_ear, fill=INK)
@@ -210,7 +210,7 @@ def build_headline():
     d = ImageDraw.Draw(img)
     f_kick = font(SANS_B, 13)
     d.text((0, 0), "DRONE WAR IN THE GULF  —  LEAD STORY", font=f_kick, fill=RED)
-    f_h = font(SERIF, 33)
+    f_h = font(SERIF, 35)
     y = para(d, 0, 20, "Drones kill two Italians in Kuwait; Iran blamed, Tehran denies",
              f_h, INK, 972, 38)
     f_sub = font(SERIF_I, 14)
@@ -292,8 +292,10 @@ def adult_figure(d, x, y, h, shirt, pants, pose="stand"):
     head_r = max(4, h // 14)
     hy = y - h + head_r
     d.ellipse([x - head_r, hy - head_r, x + head_r, hy + head_r], fill=(232, 196, 160, 255))
-    d.rectangle([x - head_r - 1, hy - head_r - 1, x + head_r + 1, hy - head_r + 2],
-                fill=(40, 40, 40, 255))
+    helmet = (255, 255, 255, 255) if shirt == (30, 90, 140, 255) else (240, 200, 60, 255)
+    d.pieslice([x - head_r - 1, hy - head_r - 2, x + head_r + 1, hy + 1],
+               180, 360, fill=helmet)
+    d.rectangle([x - head_r - 2, hy - 1, x + head_r + 2, hy + 1], fill=helmet)
     torso_h = h * 3 // 7
     d.rectangle([x - 7, hy + head_r, x + 7, hy + head_r + torso_h], fill=shirt)
     leg_y = hy + head_r + torso_h
@@ -333,8 +335,8 @@ def build_hero_before():
     d.rectangle([290, 92, 420, 118], fill=(250, 246, 236, 255))
     d.rectangle([290, 92, 420, 98], fill=RED)
     d.text((298, 102), "AIR-DEFENCE STATION", font=font(SANS_B, 8), fill=INK)
-    adult_figure(d, 175, 118, 46, (30, 90, 140, 255), (50, 50, 50, 255), "stand")
-    adult_figure(d, 215, 118, 46, (200, 120, 40, 255), (50, 50, 50, 255), "point")
+    adult_figure(d, 175, 118, 56, (30, 90, 140, 255), (50, 50, 50, 255), "stand")
+    adult_figure(d, 215, 118, 56, (200, 120, 40, 255), (50, 50, 50, 255), "point")
     d.rectangle([445, 60, 447, 118], fill=INK)
     d.rectangle([447, 60, 477, 70], fill=(0, 140, 70, 255))
     d.rectangle([447, 70, 477, 80], fill=(255, 255, 255, 255))
@@ -352,14 +354,22 @@ def build_hero_after():
     for sx, sy, sw, sh in ((70, 6, 60, 46), (95, 34, 70, 50), (300, 10, 64, 48),
                            (325, 38, 74, 52), (180, 20, 44, 34)):
         d.ellipse([sx, sy, sx + sw, sy + sh], fill=SMOKE)
+    d.ellipse([108, 78, 138, 100], fill=(90, 86, 80, 255))
+    d.ellipse([338, 82, 368, 104], fill=(90, 86, 80, 255))
+    d.polygon([(118, 100), (128, 88), (138, 100)], fill=(220, 110, 40, 255))
+    for dx, dy in ((250, 44), (300, 30)):
+        d.rectangle([dx - 7, dy - 2, dx + 7, dy + 3], fill=INK)
+        d.line([(dx - 12, dy - 6), (dx + 12, dy - 6)], fill=INK, width=2)
+        d.line([(dx - 4, dy + 3), (dx - 4, dy + 8)], fill=INK, width=2)
+        d.line([(dx + 4, dy + 3), (dx + 4, dy + 8)], fill=INK, width=2)
     d.rectangle([0, 118, 479, 157], fill=(120, 110, 96, 255))
     radar_station(d, 90, 118, damaged=True)
     d.polygon([(290, 104), (420, 112), (420, 118), (290, 118)], fill=(90, 82, 70, 255))
     d.rectangle([290, 98, 420, 104], fill=RED)
     for dx, dy in ((380, 130), (400, 140), (360, 145), (420, 128), (340, 132)):
         d.rectangle([dx, dy, dx + 5, dy + 3], fill=INK)
-    adult_figure(d, 175, 118, 46, (30, 90, 140, 255), (50, 50, 50, 255), "point")
-    adult_figure(d, 215, 118, 44, (200, 120, 40, 255), (50, 50, 50, 255), "crouch")
+    adult_figure(d, 175, 118, 56, (30, 90, 140, 255), (50, 50, 50, 255), "point")
+    adult_figure(d, 215, 118, 54, (200, 120, 40, 255), (50, 50, 50, 255), "crouch")
     d.polygon([(430, 30), (462, 36), (430, 42), (436, 36)], fill=INK)
     for i in range(4):
         d.ellipse([424 - i * 11, 34, 428 - i * 11, 38], fill=INK)
@@ -375,6 +385,10 @@ def build_map():
     img = tile(500, 66)
     d = ImageDraw.Draw(img)
     d.text((0, 0), "WORLD MAP — WHERE THE DAY HAPPENED", font=font(SANS_B, 10), fill=INK)
+    for gx in range(0, 500, 50):
+        d.line([(gx, 14), (gx, 54)], fill=(214, 206, 188, 255), width=1)
+    for gy in (24, 40):
+        d.line([(0, gy), (500, gy)], fill=(214, 206, 188, 255), width=1)
     land = (150, 158, 140, 255)
     d.ellipse([20, 20, 100, 48], fill=land)    # N America
     d.ellipse([70, 48, 100, 66], fill=land)    # S America
@@ -412,6 +426,24 @@ def build_timeline():
     save(img, "t_timeline.png")
 
 
+def build_stamp():
+    img = tile(110, 110)
+    d = ImageDraw.Draw(img)
+    d.ellipse([6, 6, 103, 103], outline=RED, width=4)
+    d.ellipse([14, 14, 95, 95], outline=RED, width=2)
+    d.text((55, 30), "26 NOV", font=font(SANS_B, 15), fill=RED, anchor="ma")
+    d.text((55, 48), "2026", font=font(SANS_B, 15), fill=RED, anchor="ma")
+    d.text((55, 68), "ONE DAY", font=font(SANS_B, 9), fill=RED, anchor="ma")
+    save(img, "t_stamp.png")
+
+
+def build_rule_v():
+    img = tile(1, 420)
+    d = ImageDraw.Draw(img)
+    d.line([(0, 0), (0, 419)], fill=(200, 192, 172, 255), width=1)
+    save(img, "t_rule_v.png")
+
+
 def build_grain():
     import random
     rnd = random.Random(20261126)
@@ -437,6 +469,8 @@ def main():
     build_map()
     build_datecheck()
     build_timeline()
+    build_stamp()
+    build_rule_v()
     build_grain()
     print("assets done")
 
