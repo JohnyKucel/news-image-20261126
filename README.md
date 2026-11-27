@@ -1,8 +1,8 @@
 # The World in One Day — Thursday 26 November 2026
 
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/news-image-20261126)
-[![news-image](https://img.shields.io/badge/news--image-20261126-red)](https://make.fun/bounty/news-image-20261126)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/JohnyKucel/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+[![reward](https://make.fun/badge/news-image-20261126/JohnyKucel/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 
 A single-image broadsheet front page for the make.fun
 [news-image-20261126](https://make.fun/bounty/news-image-20261126) bounty:
