@@ -195,7 +195,7 @@ def build_masthead():
     f_ear = font(SANS_B, 11)
     d.text((0, 30), "ONE DAY  ·  ONE WORLD", font=f_ear, fill=INK)
     d.text((0, 46), "EST. 2026 — ALL THE NEWS", font=font(SANS, 10), fill=FAINT)
-    f_title = font(SERIF, 66)
+    f_title = font(SERIF, 70)
     tw = d.textlength("THE WORLD", font=f_title)
     d.text(((972 - tw) / 2, 2), "THE WORLD", font=f_title, fill=INK)
     d.text((972 - 210, 30), "THURSDAY 26 NOVEMBER 2026", font=f_ear, fill=INK)
@@ -329,6 +329,9 @@ def build_hero_before():
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, 479, 157], fill=SKY)
     d.ellipse([388, 14, 428, 54], fill=(240, 200, 90, 255))
+    d.rectangle([0, 100, 479, 118], fill=(140, 170, 165, 255))
+    for wx in range(10, 470, 34):
+        d.arc([wx, 104, wx + 22, 114], 180, 360, fill=(90, 130, 120, 255), width=2)
     d.rectangle([0, 118, 479, 157], fill=(168, 178, 150, 255))
     d.rectangle([0, 118, 479, 124], fill=TEAL)
     radar_station(d, 90, 118)
@@ -337,6 +340,11 @@ def build_hero_before():
     d.text((298, 102), "AIR-DEFENCE STATION", font=font(SANS_B, 8), fill=INK)
     adult_figure(d, 175, 118, 56, (30, 90, 140, 255), (50, 50, 50, 255), "stand")
     adult_figure(d, 215, 118, 56, (200, 120, 40, 255), (50, 50, 50, 255), "point")
+    d.rectangle([160, 104, 232, 110], fill=(90, 70, 50, 255))
+    d.rectangle([164, 110, 168, 118], fill=(90, 70, 50, 255))
+    d.rectangle([224, 110, 228, 118], fill=(90, 70, 50, 255))
+    for bx in (20, 440, 455):
+        d.ellipse([bx, 108, bx + 18, 118], fill=(110, 130, 90, 255))
     d.rectangle([445, 60, 447, 118], fill=INK)
     d.rectangle([447, 60, 477, 70], fill=(0, 140, 70, 255))
     d.rectangle([447, 70, 477, 80], fill=(255, 255, 255, 255))
@@ -357,6 +365,8 @@ def build_hero_after():
     d.ellipse([108, 78, 138, 100], fill=(90, 86, 80, 255))
     d.ellipse([338, 82, 368, 104], fill=(90, 86, 80, 255))
     d.polygon([(118, 100), (128, 88), (138, 100)], fill=(220, 110, 40, 255))
+    d.polygon([(300, 104), (316, 88), (330, 104)], fill=(230, 120, 40, 255))
+    d.polygon([(308, 104), (316, 94), (324, 104)], fill=(250, 190, 60, 255))
     for dx, dy in ((250, 44), (300, 30)):
         d.rectangle([dx - 7, dy - 2, dx + 7, dy + 3], fill=INK)
         d.line([(dx - 12, dy - 6), (dx + 12, dy - 6)], fill=INK, width=2)
@@ -390,13 +400,16 @@ def build_map():
     for gy in (24, 40):
         d.line([(0, gy), (500, gy)], fill=(214, 206, 188, 255), width=1)
     land = (150, 158, 140, 255)
-    d.ellipse([20, 20, 100, 48], fill=land)    # N America
-    d.ellipse([70, 48, 100, 66], fill=land)    # S America
-    d.ellipse([215, 18, 245, 38], fill=land)   # Europe
-    d.ellipse([228, 38, 260, 62], fill=land)   # Africa
-    d.ellipse([285, 16, 355, 44], fill=land)   # Asia
-    d.ellipse([375, 50, 405, 64], fill=land)   # Australia
-    dots = [(272, 34), (246, 24), (258, 36), (242, 50), (330, 40), (308, 40)]
+    d.polygon([(28, 22), (60, 18), (95, 20), (105, 28), (88, 38), (70, 44),
+               (45, 40), (28, 32)], fill=land)                     # N America
+    d.polygon([(78, 46), (98, 44), (102, 52), (92, 64), (80, 58)], fill=land)
+    d.polygon([(218, 20), (242, 16), (248, 24), (236, 32), (222, 30)], fill=land)
+    d.polygon([(228, 34), (252, 32), (262, 42), (252, 60), (236, 56), (228, 44)],
+              fill=land)                                            # Africa
+    d.polygon([(255, 18), (300, 14), (350, 18), (360, 28), (340, 40),
+               (310, 44), (280, 40), (258, 28)], fill=land)         # Asia
+    d.polygon([(378, 50), (402, 48), (406, 58), (388, 64), (378, 58)], fill=land)
+    dots = [(302, 36), (240, 24), (258, 34), (244, 48), (332, 38), (312, 40)]
     for x, y in dots:
         d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=RED)
     d.text((0, 56), "●  KUWAIT   ●  KYIV   ●  GAZA   ●  CONGO   ●  BANGKOK   ●  MUMBAI",
